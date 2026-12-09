@@ -1,0 +1,267 @@
+// Each item pairs the English and Chinese stems, choices, and rationale.
+(() => {
+  function question(source, answer, en, zh, options, whyEn, whyZh) {
+    return { source, answer: "ABCD".indexOf(answer), en, zh, options, why: [whyEn, whyZh] };
+  }
+  const student = "student";
+  const supplemental = "supplemental";
+  const q = question;
+  window.questionBank = [
+    {
+      en: "Introduction to Security", zh: "安全基础",
+      summary: ["Social engineering, logins, public Wi-Fi and AI", "社会工程、登录安全、公共 Wi-Fi 与 AI"],
+      topics: [
+        { id: "1.1", title: ["Understanding Social Engineering", "理解社会工程"], questions: [
+          q(student, "B", "An email claiming to be from school IT says your account will be disabled in ten minutes unless you sign in through its link. Which tactic is most evident?",
+            "一封自称来自学校 IT 部门的邮件说，如果你不通过邮件链接登录，账号将在十分钟后停用。这里最明显的手法是什么？",
+            [["An offer of a reward", "用奖励吸引你"], ["Urgency and fear of losing access", "用紧迫感和失去账号访问权限的恐惧施压"], ["An appeal to friendship", "利用朋友间的信任"], ["An appeal to group consensus", "利用从众心理"]],
+            "The short deadline and threat of losing access push the recipient to act before verifying the request.",
+            "短期限和停用账号的威胁，会让收件人来不及核实要求就采取行动。"),
+          q(student, "D", "A caller claiming to be school IT asks for the one-time code that just arrived on your phone. Why should you keep it private?",
+            "一名自称学校 IT 人员的来电者索要刚发到你手机上的一次性验证码。为什么应该对验证码保密？",
+            [["It reveals all the apps on your phone.", "验证码会暴露手机上的所有应用。"], ["It lets someone read past text messages.", "验证码会让别人读到以前的短信。"], ["It contains your full account password.", "验证码包含完整的账号密码。"], ["It may allow someone to complete a sign-in as you.", "别人可能用它完成对你账号的登录。"]],
+            "Someone already attempting a sign-in may be able to pass the verification step with the code.",
+            "如果对方正在尝试登录你的账号，拿到验证码就有可能通过身份验证。"),
+          q(student, "A", "A teacher receives a message about a new school portal. Which detail is the strongest reason to verify the message through a known channel?",
+            "一位老师收到关于学校新门户的消息。哪个细节最值得通过已知渠道核实？",
+            [["The sign-in link leads to a domain the school has never used.", "登录链接指向学校从未使用过的域名。"], ["The message arrived during school hours.", "消息在上课时间发来。"], ["The sender mentions the new school term.", "发件人提到新学期。"], ["The message begins with the teacher’s name.", "消息以老师的名字开头。"]],
+            "An unfamiliar sign-in domain could be an impersonation site. Verify via an official bookmark or known IT contact.",
+            "陌生的登录域名可能属于仿冒网站。可通过官方书签或已知的 IT 联系方式核实。")
+        ] },
+        { id: "1.2", title: ["Suspicious Website Logins", "识别可疑登录"], questions: [
+          q(student, "C", "A log shows 25 failed sign-ins followed by one success at 2 a.m. from an unfamiliar device. The user says they were asleep. What should the defender do first?",
+            "日志显示，凌晨两点一台陌生设备连续登录失败 25 次，随后成功一次。用户说当时正在睡觉。防御人员应该先做什么？",
+            [["Check again next week.", "下周再检查。"], ["Treat the success as proof the user signed in.", "把成功记录视为用户本人登录的证明。"], ["Revoke active sessions, secure the account and investigate.", "撤销活跃会话，保护账号并调查。"], ["Increase the number of permitted login attempts.", "提高允许尝试登录的次数。"]],
+            "The failures, unfamiliar device and user report together suggest compromise. Revoking sessions and securing the account limit further access while the team investigates.",
+            "失败记录、陌生设备和用户反馈共同表明账号可能失陷。撤销会话并保护账号可以在调查期间限制进一步访问。"),
+          q(student, "A", "Several students reuse the same password across school and personal sites. Which change most directly reduces the risk that a breach on one site exposes another account?",
+            "几名学生在学校网站和个人网站上重复使用同一个密码。哪项改变最能降低一个网站泄露密码后另一个账号被入侵的风险？",
+            [["Use a unique password for every account.", "为每个账号使用独立密码。"], ["Use the same password on a newer device.", "在更新的设备上继续使用同一个密码。"], ["Keep the same password and change the profile name.", "保留原密码，只修改个人资料名称。"], ["Make the shared password slightly longer.", "把重复使用的密码稍微加长。"]],
+            "Unique passwords prevent a password leaked by one service from working on another.",
+            "每个账号使用独立密码，可以避免某项服务泄露的密码在其他服务上也有效。"),
+          q(student, "D", "A school wants stolen passwords alone to be insufficient to access accounts. Which control best meets that goal?",
+            "学校希望仅凭被盗密码无法进入账号。哪项控制最符合这一目标？",
+            [["Require usernames to include a number.", "要求用户名包含数字。"], ["Require a new username each term.", "每学期更换一次用户名。"], ["Add a second question about the same password.", "增加一道关于同一密码的问题。"], ["Require a separate authentication factor.", "要求使用独立的第二种身份验证因素。"]],
+            "Multi-factor authentication requires a separate factor, such as possession of a security key, in addition to the password.",
+            "多因素认证在密码之外，还要求一种独立因素，例如持有安全密钥。")
+        ] },
+        { id: "1.3", title: ["Best Practices for Public Networks", "公共网络安全实践"], questions: [
+          q(student, "B", "A café advertises its Wi-Fi as Sunrise_Cafe. Your phone also lists Sunrise_Cafe_Free with a stronger signal. What should you do before connecting?",
+            "咖啡馆公示的 Wi-Fi 名称是 Sunrise_Cafe。你的手机还发现一个信号更强的 Sunrise_Cafe_Free。连接前应该做什么？",
+            [["Choose the stronger signal.", "选择信号更强的网络。"], ["Confirm the official network name with the staff.", "向店员确认官方网络名称。"], ["Choose whichever network appears first.", "选择列表里排在第一位的网络。"], ["Use the one with the longer name.", "使用名称更长的网络。"]],
+            "A similar name and strong signal are easy to mistake for an official hotspot. Confirm the exact name with a trusted source.",
+            "相似的名字和强信号都可能让人误以为热点是由店家提供的。应通过可信渠道核实完整名称。"),
+          q(student, "C", "You open the correct school website on public Wi-Fi. The browser validates the HTTPS certificate. Which statement best describes the protection?",
+            "你在公共 Wi-Fi 上访问了正确的学校网站，浏览器成功验证了 HTTPS 证书。关于 HTTPS 的保护，哪项描述最准确？",
+            [["HTTPS verifies that the Wi-Fi hotspot is official.", "HTTPS 验证 Wi-Fi 热点是否由店家提供。"], ["HTTPS stops all phishing attempts.", "HTTPS 阻止所有钓鱼尝试。"], ["HTTPS encrypts the contents sent between the browser and the site.", "HTTPS 加密浏览器和网站之间传输的内容。"], ["HTTPS hides every connection detail from the hotspot.", "HTTPS 会向热点隐藏所有连接信息。"]],
+            "A correctly validated HTTPS connection protects the contents in transit. The hotspot can still see some connection metadata.",
+            "经正确验证的 HTTPS 连接保护传输内容。热点仍可能看到部分连接元数据。"),
+          q(supplemental, "A", "Your phone remembers a public Wi-Fi network from a past trip. Which setting most directly helps you avoid silently rejoining a hotspot with the same name?",
+            "手机记住了旅行时用过的一个公共 Wi-Fi。哪项设置最能避免手机在你不知情的情况下重新连接同名热点？",
+            [["Disable auto-join for that network or forget it.", "关闭该网络的自动加入，或忽略该网络。"], ["Turn off cellular data.", "关闭移动数据。"], ["Change the phone’s display name.", "修改手机的显示名称。"], ["Open an app immediately after connecting.", "连接后立即打开一个应用。"]],
+            "Removing the saved network or disabling auto-join lets you choose when to connect.",
+            "删除已保存的网络或关闭自动加入后，你可以自己决定何时连接。")
+        ] },
+        { id: "1.4", title: ["AI-Based Cybersecurity Attacks", "利用 AI 的网络攻击"], questions: [
+          q(student, "D", "A voice message that sounds like the principal asks the school’s finance team for an urgent transfer. What is the strongest verification step?",
+            "一条听起来像校长的语音消息要求学校财务团队紧急转账。最可靠的核实步骤是什么？",
+            [["Compare the voice to a public recording.", "将声音与公开录音对比。"], ["Ask the caller to repeat the request.", "让来电者重复要求。"], ["Call the number supplied in the message.", "拨打消息中提供的号码。"], ["Contact the principal through a previously verified number and follow the approval process.", "通过事先核实的号码联系校长，并走正常审批流程。"]],
+            "A cloned voice can sound familiar. An independent contact channel and the usual approval process verify the request separately.",
+            "克隆声音也可能听起来很熟悉。独立联系渠道和正常审批流程能另外核实这项要求。"),
+          q(student, "A", "Why is poor grammar less reliable as a warning sign when attackers use generative AI to write phishing messages?",
+            "当攻击者用生成式 AI 写钓鱼消息时，为什么语法错误不再是那么可靠的警示信号？",
+            [["AI can generate fluent messages tailored to a recipient.", "AI 可以生成语言流畅且针对收件人定制的消息。"], ["AI can guarantee that a message is delivered.", "AI 可以保证消息一定送达。"], ["AI automatically verifies the sender’s identity.", "AI 会自动验证发件人身份。"], ["AI makes links safe to open.", "AI 会让链接变得安全。"]],
+            "Fluent language can make a fraudulent message look legitimate. Verify unusual requests through a trusted channel.",
+            "流畅的语言会使欺诈消息看起来更可信。遇到异常要求，仍需通过可信渠道核实。"),
+          q(supplemental, "C", "A colleague wants to paste confidential student records into an unapproved public AI tool to summarize them. What is the safest response?",
+            "同事想把保密的学生记录粘贴到未经批准的公共 AI 工具中生成摘要。最安全的处理方式是什么？",
+            [["Paste the records in smaller batches.", "把记录分成几批粘贴。"], ["Ask the tool in the prompt to keep the records private.", "在提示词里要求工具保密。"], ["Use an approved workflow and share only the data it needs.", "使用获准的工作流程，只提供任务所需的数据。"], ["Paste the original data and delete the visible chat afterward.", "粘贴原始数据，之后删除可见的聊天记录。"]],
+            "An approved workflow can enforce the school’s data handling rules. Data minimization reduces what could be exposed.",
+            "经批准的流程可以落实学校的数据处理要求。减少输入的数据量也能降低泄露范围。")
+        ] },
+        { id: "1.5", title: ["Leveraging AI in Cyber Defense", "利用 AI 进行网络防御"], questions: [
+          q(student, "C", "An AI monitoring tool flags a login from a rarely used location. How should the analyst use the alert?",
+            "AI 监控工具标记了一条来自少见地点的登录记录。分析人员应如何使用这条告警？",
+            [["Treat the alert as conclusive evidence of compromise.", "把告警视为账号失陷的确凿证据。"], ["Delete the login record immediately.", "立刻删除登录记录。"], ["Use it to prioritize review and compare it with other evidence.", "优先审查此事件，并与其他证据交叉核对。"], ["Ignore the alert because the login succeeded.", "因为登录成功而忽略告警。"]],
+            "Anomaly detection surfaces events worth investigating. Device history, travel and verification logs help explain whether the login is legitimate.",
+            "异常检测能找出值得调查的事件。设备历史、出行情况和验证日志有助于判断登录是否合法。"),
+          q(student, "B", "An AI review tool suggests a security fix for a school web application. What should the development team do before release?",
+            "AI 代码审查工具为学校网站提出一项安全修复建议。开发团队在发布前应该做什么？",
+            [["Deploy the change to production immediately.", "立即将修改部署到生产环境。"], ["Have a developer review the suggestion and test the change.", "由开发人员审查建议并测试改动。"], ["Accept the change if it is shorter than the original code.", "如果修改后的代码更短就接受。"], ["Replace the application with the tool’s entire output.", "用工具的完整输出替换原应用。"]],
+            "A human review and tests help confirm that the fix addresses the issue and preserves existing behavior.",
+            "人工审查和测试有助于确认修复能解决问题，同时保持原有功能。"),
+          q(student, "D", "AI suggests a firewall rule that blocks unfamiliar devices, but some belong to visiting teachers. What is the best next step?",
+            "AI 建议添加一条规则阻止陌生设备，但部分设备属于来访教师。最合适的下一步是什么？",
+            [["Approve the rule if the tool reports high confidence.", "如果工具报告置信度很高就批准。"], ["Disable the firewall during visits.", "来访期间关闭防火墙。"], ["Permanently allow every unfamiliar device.", "永久允许所有陌生设备。"], ["Check expected teacher access and test a narrowly scoped rule.", "核对教师的合法访问需求，并测试范围更精确的规则。"]],
+            "Reviewing legitimate use and testing the rule help reduce exposure while preserving authorized access.",
+            "核对合法用途并测试规则，可以在降低暴露风险的同时保留授权访问。")
+        ] }
+      ]
+    },
+    {
+      en: "Securing Spaces", zh: "物理空间安全",
+      summary: ["Risk, access controls and physical intrusion detection", "风险、门禁与物理入侵检测"],
+      topics: [
+        { id: "2.1", title: ["Cyber Foundations", "网络安全基础概念"], questions: [
+          q(student, "A", "A team compares two weaknesses. One is easy to exploit but would cause little harm. The other is harder to exploit but could expose confidential research. How should the team prioritize?",
+            "团队比较两个安全弱点。一个容易被利用，但造成的影响很小。另一个较难被利用，却可能导致保密研究资料泄露。团队应该如何排序？",
+            [["Estimate both likelihood and impact, then compare the risks.", "同时估计发生可能性和影响，再比较风险。"], ["Rank only by how easy each is to exploit.", "只按弱点被利用的难易程度排序。"], ["Rank only by the size of the affected department.", "只按受影响部门的规模排序。"], ["Assign equal priority to every weakness.", "给所有弱点分配相同优先级。"]],
+            "Risk depends on both how likely an incident is and the severity of its consequences.",
+            "风险同时取决于事件发生的可能性和后果的严重程度。"),
+          q(student, "C", "A legacy server must stay online. The team restricts who can reach it and adds monitoring, but some risk remains. Which risk response do the added controls represent?",
+            "一台旧服务器必须保持在线。团队限制能访问它的人员并增加监控，但仍有部分风险。新增的措施代表哪种风险应对方式？",
+            [["Risk transfer", "风险转移"], ["Risk avoidance", "风险规避"], ["Risk mitigation", "风险缓解"], ["Risk acceptance", "风险接受"]],
+            "The added controls reduce the likelihood or impact of an incident while the system continues to operate.",
+            "在服务器继续运行的情况下，新增的控制措施降低了事件发生的可能性或影响。"),
+          q(student, "B", "A school checks badges at doors, monitors entrances with cameras and trains staff to report unusual activity. Why combine these controls?",
+            "学校用门禁卡控制出入，用摄像头监控入口，还培训员工报告异常活动。为什么要组合使用这些控制措施？",
+            [["Each control guarantees that the others will work.", "每项控制都能保证其他控制有效。"], ["Different controls cover different gaps if one fails.", "当一项控制失效时，其他措施可以弥补不同的缺口。"], ["Every control serves the same purpose.", "每项控制的作用都相同。"], ["With several controls in place, alerts require no review.", "有多项控制后，就不必处理告警。"]],
+            "Defense in depth combines access restrictions, monitoring and human procedures so one failure does not remove every safeguard.",
+            "纵深防御结合访问限制、监控和人员流程，避免单项控制失效就失去全部保护。")
+        ] },
+        { id: "2.2", title: ["Physical Vulnerabilities and Attacks", "物理弱点与攻击"], questions: [
+          q(student, "C", "An employee opens a secure door for a stranger who says they are making a delivery. The employee knowingly lets the stranger in. Which term best fits?",
+            "一名陌生人自称来送货，员工明知对方跟着进入，仍替对方打开了受保护的门。哪一个术语最贴切？",
+            [["Shoulder surfing", "窥屏或偷窥输入"], ["Badge cloning", "复制门禁卡"], ["Piggybacking", "经他人放行的搭便入侵"], ["Dumpster diving", "翻找废弃物"]],
+            "Piggybacking describes gaining entry with an authorized person’s awareness or assistance.",
+            "Piggybacking 指未经授权者在有权限人员知情或协助的情况下进入受限区域。"),
+          q(student, "A", "A school stores its only backup drives in a basement that has flooded before. What is the main physical vulnerability?",
+            "学校把唯一的备份硬盘存放在曾经进过水的地下室。主要的物理弱点是什么？",
+            [["All backup copies are exposed to the same flood.", "所有备份副本都可能受到同一次洪水影响。"], ["The internet connection may be too slow.", "互联网连接可能太慢。"], ["The school may have too many backup copies.", "学校的备份副本可能太多。"], ["Staff use different devices to read the drives.", "员工使用不同设备读取硬盘。"]],
+            "A single flood could destroy every copy. Geographically separate copies reduce this shared exposure.",
+            "一次洪水就可能毁掉所有副本。异地存放副本可降低这种共同风险。"),
+          q(supplemental, "D", "A reception computer with access to internal files sits unlocked and unattended. Which finding belongs in the risk register?",
+            "一台能访问内部文件的前台电脑在无人值守时没有锁屏。哪项发现应记入风险登记表？",
+            [["The screen is visible from the reception desk.", "在前台桌旁能看到屏幕。"], ["The reception desk has a wired network connection.", "前台有有线网络连接。"], ["Staff and visitors can both see the computer case.", "员工和访客都能看到电脑机箱。"], ["A visitor could read internal files through the unattended session.", "访客可能利用无人值守的登录会话查看内部文件。"]],
+            "The entry connects a physical weakness, the unattended session, to a concrete effect on confidentiality.",
+            "这条记录把无人值守的会话这一物理弱点和内部文件泄露这一具体后果联系了起来。")
+        ] },
+        { id: "2.3", title: ["Protecting Physical Spaces", "保护物理空间"], questions: [
+          q(student, "D", "Visitors sometimes enter a restricted equipment room behind staff using a single badge scan. Which change most directly reduces this risk?",
+            "有时访客会在员工刷一次卡后跟进受限设备室。哪种改动最能直接降低风险？",
+            [["Post a map of the equipment room.", "张贴设备室地图。"], ["Increase Wi-Fi encryption strength.", "提高 Wi-Fi 加密强度。"], ["Add a camera that records entries for later review.", "增加一台摄像头，方便事后查看入门记录。"], ["Use an access-controlled entrance that admits one verified person at a time.", "使用一次只允许一名通过验证的人员进入的受控入口。"]],
+            "A one-person controlled entrance addresses the access weakness at the point of entry.",
+            "单人受控入口直接在进入设备室时弥补门禁弱点。"),
+          q(student, "B", "A school has visitors sign in, wear a temporary badge and stay with a staff escort. Which part of this arrangement is an administrative control?",
+            "学校要求来访人员登记、佩戴临时证件，并由员工陪同。哪一项属于管理控制？",
+            [["The lock on the equipment-room door", "设备室门上的锁"], ["The written rule requiring staff escorts", "要求员工陪同访客的书面规定"], ["The camera above reception", "前台上方的摄像头"], ["The recorded video of a visit", "来访时录下的视频"]],
+            "A written escort requirement directs staff behavior and is an administrative control.",
+            "书面陪同规定用于约束员工行为，属于管理控制。"),
+          q(supplemental, "C", "A server must keep running through a short power interruption. Which protective control best addresses this requirement?",
+            "服务器必须在短暂停电期间继续运行。哪项保护措施最适合这一需求？",
+            [["A higher-resolution door camera", "一台分辨率更高的门口摄像头"], ["A visitor sign-in sheet", "访客登记表"], ["An uninterruptible power supply (UPS)", "不间断电源（UPS）"], ["A motion detector", "运动传感器"]],
+            "A correctly sized UPS supplies temporary power and helps maintain availability during a brief interruption.",
+            "容量合适的 UPS 能在短暂停电期间提供临时电力，帮助维持服务可用性。")
+        ] },
+        { id: "2.4", title: ["Detecting Physical Attacks", "检测物理攻击"], questions: [
+          q(student, "A", "A server room is normally empty overnight, while its lobby stays busy. Where would a motion sensor most directly detect unexpected movement near the servers?",
+            "服务器机房夜间通常无人，大厅却一直有人活动。运动传感器装在哪里最能直接发现服务器附近的异常移动？",
+            [["Inside the server room, covering its entry area", "在机房内，覆盖入口区域"], ["Above the busiest lobby door", "在最繁忙的大厅门口上方"], ["In the public parking lot", "在公共停车场"], ["In the staff break room", "在员工休息室"]],
+            "Movement in a normally empty, restricted space is a more relevant signal for this monitoring goal.",
+            "对这一监控目标而言，通常无人的受限空间里出现移动，是更相关的信号。"),
+          q(student, "C", "A secure door stayed open for 25 seconds after one badge scan. A nearby motion sensor also triggered. Which evidence would best help determine whether someone else entered?",
+            "受保护的门在一次刷卡后保持开启 25 秒，附近的运动传感器也触发了。哪项证据最有助于判断是否有其他人进入？",
+            [["The number of spare badges in storage", "库存中的备用门禁卡数量"], ["The building’s weekly cleaning schedule alone", "只查看楼宇每周清洁时间表"], ["Video of the door covering the matching time window", "同一时间段内拍到该门的录像"], ["The door’s usual closing speed alone", "只查看门平时的关闭速度"]],
+            "Time-matched video can show who passed through the door and can be correlated with the sensor and badge events.",
+            "时间匹配的录像可以显示哪些人经过门口，并与传感器和刷卡记录相互印证。"),
+          q(student, "B", "A school can add only one camera. Its main entrance is already covered, and deliveries use an unmonitored back door into a restricted storage area. Where should it go?",
+            "学校只能新增一台摄像头。正门已被覆盖，运货人员从一扇无人监控的后门进入受限储藏区。摄像头应安装在哪里？",
+            [["Beside the existing entrance camera", "现有正门摄像头旁"], ["At the back door, with a clear view of people entering", "后门处，确保能清楚拍到进入的人员"], ["In a staff office with no entrance to the storage area", "不通往储藏区的员工办公室内"], ["On an interior wall facing away from all entrances", "朝向背对所有入口的一面内墙"]],
+            "The back door is an uncovered entry point to a restricted asset. Monitoring it fills the most relevant gap in coverage.",
+            "后门是通往受限资产的监控盲点。覆盖后门能够弥补与风险最直接相关的缺口。")
+        ] }
+      ]
+    },
+    {
+      en: "Securing Networks", zh: "网络防护",
+      summary: ["Wireless security, segmentation, firewalls and detection", "无线安全、网络分段、防火墙与检测"],
+      topics: [
+        { id: "3.1", title: ["Network Vulnerabilities and Attacks", "网络弱点与攻击"], questions: [
+          q(student, "B", "Several staff members reach an unexpected page using the usual portal address. IT finds that the internal DNS resolver returns a different IP address from the verified DNS record. Which issue best fits?",
+            "多名员工使用平时的门户地址却打开了异常页面。IT 发现内部 DNS 解析器返回的 IP 地址与核实过的 DNS 记录不同。最可能是哪类问题？",
+            [["Wireless jamming", "无线干扰"], ["DNS poisoning", "DNS 投毒"], ["A power interruption at staff desks", "员工工位断电"], ["Repeated failed password attempts", "重复的密码登录失败"]],
+            "An unexpected domain-to-IP mapping from the resolver is consistent with a DNS integrity issue. IT should confirm the record and investigate the discrepancy.",
+            "解析器返回异常的域名与 IP 对应关系，符合 DNS 完整性问题的特征。IT 应核实记录并调查不一致的原因。"),
+          q(student, "D", "In a school network audit, which finding should be escalated first because it gives unauthorized nearby users a possible path to sensitive systems?",
+            "在学校网络审计中，哪项发现应优先上报，因为它可能让附近未获授权的人接触敏感系统？",
+            [["The guest Wi-Fi network broadcasts its name.", "访客 Wi-Fi 广播自己的名称。"], ["A lobby display shows the school’s public website.", "大厅屏幕显示学校的公开网站。"], ["The school supplies printed Wi-Fi instructions to visitors.", "学校给访客提供纸质 Wi-Fi 指南。"], ["An unapproved access point connects directly to the internal network.", "一个未经批准的无线接入点直接连入内部网络。"]],
+            "A rogue access point can extend internal connectivity beyond the physical boundary intended by network administrators.",
+            "未获批准的接入点可能把内部网络的可达范围扩展到管理员预期的物理边界之外。"),
+          q(student, "A", "On a local network, a workstation’s neighbor table suddenly associates the gateway IP with an unexpected MAC address. Which finding should a defender verify first?",
+            "在局域网中，一台工作站的邻居表突然把网关 IP 关联到一个意外的 MAC 地址。防御人员应优先核实哪项发现？",
+            [["Whether the gateway’s IP-to-MAC mapping was legitimately changed", "网关的 IP 与 MAC 映射是否经过授权变更"], ["Whether users forgot their website passwords", "用户是否忘了网站密码"], ["Whether a browser plug-in needs updating", "浏览器插件是否需要更新"], ["Whether the internet domain registration is about to expire", "互联网域名注册是否快到期"]],
+            "An unexpected local address mapping can indicate a configuration change or ARP poisoning. Compare it with authorized infrastructure records.",
+            "异常的本地地址映射可能来自配置变更或 ARP 投毒。可与获准的基础设施记录进行核对。")
+        ] },
+        { id: "3.2", title: ["Protecting Networks: Managerial Controls and Wireless Security", "保护网络：管理控制与无线安全"], questions: [
+          q(student, "C", "The staff Wi-Fi signal reaches well into a public parking area. Which change most directly reduces signal spill while keeping indoor coverage?",
+            "员工 Wi-Fi 的信号覆盖到公共停车场。哪项改变最能在保持室内覆盖的同时减少信号外溢？",
+            [["Rename the wireless network.", "修改无线网络名称。"], ["Change the staff password more often.", "更频繁地更改员工密码。"], ["Adjust access-point placement and transmit power, then measure coverage.", "调整接入点的位置和发射功率，再实测覆盖范围。"], ["Hide the network name in device menus.", "在设备列表中隐藏网络名称。"]],
+            "Placement and transmit power affect where the radio signal reaches. Measurement checks whether the new settings still serve indoor users.",
+            "位置和发射功率会影响信号覆盖范围。实测能确认新设置是否仍满足室内用户的需求。"),
+          q(student, "B", "A school wants strong Wi-Fi encryption and individual staff accounts that can be revoked when people leave. Which setup meets both requirements?",
+            "学校需要强 Wi-Fi 加密，并希望每位员工使用独立账号，在离职后可单独撤销。哪种配置满足这两个要求？",
+            [["WPA3-Personal with one shared passphrase", "WPA3-Personal，所有人共用一个口令"], ["WPA3-Enterprise with individual accounts through an approved authentication service", "WPA3-Enterprise，通过获准的认证服务验证个人账号"], ["An open network with a hidden name", "隐藏名称的开放网络"], ["A device allowlist as the only security measure", "仅使用设备允许列表"]],
+            "Enterprise authentication supports individual credentials and account revocation. WPA3 protects the wireless link.",
+            "企业级认证支持每人单独凭据及账号撤销。WPA3 保护无线链路。"),
+          q(supplemental, "D", "Staff sometimes arrange their own wireless access points for events. Which written policy best lowers the risk of unauthorized devices on the school network?",
+            "员工有时会为活动自行安排无线接入点。哪条书面规定最能降低未获授权设备接入校园网的风险？",
+            [["Allow every access point if its name includes the school name.", "只要接入点名称包含校名就允许使用。"], ["Ask staff to hide the name of each event network.", "要求员工隐藏活动网络名称。"], ["Use a single shared password for all temporary devices.", "为所有临时设备使用同一个共享密码。"], ["Require IT approval and inventory before an access point is connected.", "要求接入点在连网前经过 IT 审批并登记入册。"]],
+            "Approval and inventory help IT control what connects to the network and recognize unauthorized equipment.",
+            "审批和登记能帮助 IT 管理接入网络的设备，并识别未获授权的设备。")
+        ] },
+        { id: "3.3", title: ["Protecting Networks: Segmentation", "保护网络：网络分段"], questions: [
+          q(student, "B", "Students, guests and staff use switches in the same building. What is the main security benefit of placing guest devices in a separate VLAN with restricted access to staff systems?",
+            "学生、访客和员工使用同一栋楼里的交换机。把访客设备放在独立 VLAN 并限制其访问员工系统，主要带来什么安全收益？",
+            [["It encrypts every packet automatically.", "自动加密每个数据包。"], ["It limits which systems guest devices can reach.", "限制访客设备能够访问的系统。"], ["It removes the need for user accounts.", "不再需要用户账号。"], ["It prevents failures on the internet connection.", "防止互联网连接中断。"]],
+            "A VLAN creates a logical separation, and controls between segments restrict access across that boundary.",
+            "VLAN 提供逻辑隔离，网段之间的访问控制则限制跨边界访问。"),
+          q(student, "D", "A public web server sits in a screened subnet. An internal firewall permits the server to connect to one database service. If the web server is compromised, which residual risk remains?",
+            "一台公开网站服务器位于隔离子网（DMZ）。内部防火墙允许该服务器连接到一项数据库服务。如果网站服务器失陷，仍有哪些剩余风险？",
+            [["Every staff system automatically becomes public.", "所有员工系统都自动变为公众可访问。"], ["The database can no longer accept any legitimate requests.", "数据库再也无法接受合法请求。"], ["The screened subnet causes all internet traffic to bypass the firewall.", "隔离子网会让所有互联网流量绕过防火墙。"], ["The compromised server can still reach the explicitly permitted database service.", "失陷的服务器仍能访问被明确放行的数据库服务。"]],
+            "Segmentation limits reachability to what the rules allow. The permitted service remains reachable from the screened subnet.",
+            "网络分段将可访问范围限制在规则允许的范围内。隔离子网依然可以连接获准的服务。"),
+          q(student, "A", "A managed switch connects a classroom, a staff office and a guest area. Which design allows those devices to share switching hardware while belonging to separate logical networks?",
+            "一台可管理交换机连接教室、员工办公室和访客区。哪种设计能让设备共用交换硬件，同时属于不同的逻辑网络？",
+            [["Assign the areas to different VLANs.", "为各区域分配不同 VLAN。"], ["Use the same local account on all devices.", "在所有设备上使用同一个本地账号。"], ["Set all endpoints to the same device name.", "给所有终端设定同一设备名。"], ["Add another internet provider without changing the switch design.", "增加一个互联网服务商，保持交换设计不变。"]],
+            "VLANs group switch ports or devices into distinct logical networks even when they share physical equipment.",
+            "VLAN 能在共用物理设备的情况下，把交换机端口或设备划分到不同的逻辑网络中。")
+        ] },
+        { id: "3.4", title: ["Protecting Networks: Firewalls", "保护网络：防火墙"], questions: [
+          q(student, "C", "A staff device opens an HTTPS connection. The firewall recognizes incoming replies as part of the established connection. Which firewall capability makes that possible?",
+            "一台员工设备发起 HTTPS 连接。防火墙将传入回复识别为这条已建立连接的一部分。哪种能力使这成为可能？",
+            [["Wireless coverage tuning", "无线覆盖调节"], ["File backup scheduling", "文件备份调度"], ["Stateful connection tracking", "有状态连接跟踪"], ["DNS name resolution", "DNS 域名解析"]],
+            "A stateful firewall tracks connections and can apply different rules to return traffic belonging to an established session.",
+            "有状态防火墙跟踪连接，可以对属于已建立会话的返回流量应用相应规则。"),
+          q(student, "A", "A firewall evaluates rules from top to bottom and stops at the first match. Rule 1 denies remote administration from all sources. Rule 2 permits it from the management subnet. What happens to management-subnet traffic for that service?",
+            "防火墙从上至下检查规则，并在第一次匹配时停止。规则 1 拒绝所有来源的远程管理流量，规则 2 允许管理子网的远程管理流量。来自管理子网的该类流量会怎样处理？",
+            [["Rule 1 blocks it before Rule 2 is reached.", "在检查规则 2 之前，规则 1 就会将它拦截。"], ["Rule 2 wins because it is more specific.", "规则 2 因为更具体而优先。"], ["The firewall combines the rules and permits half the connections.", "防火墙合并两条规则，允许一半连接。"], ["The order has no effect on the outcome.", "规则顺序不影响结果。"]],
+            "The broad deny rule matches first. In a first-match ACL, later rules cannot override that match.",
+            "范围更广的拒绝规则首先匹配。在采用首条匹配的访问控制列表中，后续规则无法覆盖这个结果。"),
+          q(student, "D", "A network team needs to filter traffic by application type, in addition to basic IP and port rules. Which device best fits this requirement?",
+            "网络团队除了使用基本的 IP 和端口规则，还需要按应用类型过滤流量。哪项设备最符合要求？",
+            [["A basic Ethernet switch", "基础以太网交换机"], ["A stateless packet filter", "无状态包过滤器"], ["A wireless repeater", "无线中继器"], ["A next-generation firewall with application-aware filtering", "能感知应用类型并进行过滤的下一代防火墙"]],
+            "Application-aware filtering is a capability of next-generation firewalls. Basic packet filters use header information such as addresses and ports.",
+            "识别应用并按类型过滤是下一代防火墙的一项能力。基础包过滤器根据地址、端口等包头信息处理流量。")
+        ] },
+        { id: "3.5", title: ["Detecting Network Attacks", "检测网络攻击"], questions: [
+          q(student, "B", "A school lab has a stable traffic pattern. The team wants to flag unusual activity even when it does not match a known attack signature. Which detection method fits best?",
+            "一个学校实验室的流量模式很稳定。团队希望即使活动不匹配任何已知攻击特征，也能识别异常。哪种检测最合适？",
+            [["Signature-only detection", "仅基于特征的检测"], ["Anomaly detection based on normal traffic", "以正常流量为基线的异常检测"], ["A weekly inventory of equipment", "每周设备盘点"], ["A firewall rule that only records denied packets", "只记录被拒绝数据包的防火墙规则"]],
+            "Anomaly detection compares observed traffic with an established baseline and flags meaningful deviations for review.",
+            "异常检测把实际流量与建立好的基线比较，并把明显偏离基线的事件交给人员审查。"),
+          q(student, "C", "The security team wants a tool that can both detect suspicious traffic and automatically drop it when policy calls for blocking. Which tool fits?",
+            "安全团队想要一种工具，既能检测可疑流量，也能在策略要求拦截时自动丢弃流量。哪种工具合适？",
+            [["A passive network intrusion detection system (NIDS)", "被动式网络入侵检测系统（NIDS）"], ["A DNS resolver", "DNS 解析器"], ["An inline network intrusion prevention system (NIPS)", "串联部署的网络入侵防御系统（NIPS）"], ["A log archive", "日志归档系统"]],
+            "An inline NIPS can enforce a blocking action. A passive NIDS primarily observes traffic and alerts the team.",
+            "串联部署的 NIPS 可以执行拦截。被动式 NIDS 的主要作用是观察流量并发出告警。"),
+          q(student, "A", "A detector alerts only when its risk score reaches a chosen threshold. If the team raises that threshold and keeps everything else the same, which trade-off should it watch for?",
+            "检测工具在风险分数达到设定阈值时才告警。如果团队提高阈值，其他设置不变，需要关注什么取舍？",
+            [["Fewer alerts, but more real incidents may be missed.", "告警减少，但可能漏掉更多真实事件。"], ["More alerts and more real incidents may be missed.", "告警增加，也可能漏掉更多真实事件。"], ["Every incident will be detected with the new threshold.", "新阈值能检测到每一次事件。"], ["All alerts will be automatically blocked.", "所有告警都会被自动拦截。"]],
+            "Raising the threshold makes alerts harder to trigger. Some benign events stop alerting, and some real incidents may fall below the new cutoff.",
+            "提高阈值后更难触发告警。部分正常事件不再告警，一些真实事件也可能低于新阈值。")
+        ] }
+      ]
+    }
+  ];
+})();
