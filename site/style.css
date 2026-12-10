@@ -20,7 +20,7 @@ button, input { font: inherit; }
 button { cursor: pointer; color: inherit; }
 button:disabled { cursor: default; }
 a { color: inherit; }
-a:focus-visible, button:focus-visible, input:focus-visible, [tabindex="-1"]:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [tabindex="-1"]:focus-visible {
   outline: 3px solid #527e32; outline-offset: 3px;
 }
 .wrap { width: min(100% - 5rem, 77rem); margin-inline: auto; }
@@ -83,6 +83,39 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex="-1"]:focu
   font-family: var(--serif); font-weight: 400; letter-spacing: -.04em; line-height: 1.12; margin: 0;
 }
 .section-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.45rem); }
+.question-search { margin-bottom: .9rem; padding: .9rem 1rem; }
+.search-controls {
+  display: grid; grid-template-columns: minmax(12rem, 2fr) minmax(6rem, .8fr) minmax(8rem, 1.25fr) auto;
+  align-items: end; gap: .65rem;
+}
+.search-field { min-width: 0; display: grid; gap: .26rem; }
+.search-field label { font-size: .875rem; font-weight: 700; }
+.search-field input, .search-field select {
+  min-width: 0; width: 100%; min-height: 2.6rem; padding: .45rem .65rem; border: 1px solid var(--line);
+  border-radius: .45rem; background-color: #fbfcf8; color: var(--ink); font: inherit;
+}
+.search-field select {
+  appearance: none; padding-right: 1.7rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--green) 50%),
+    linear-gradient(135deg, var(--green) 50%, transparent 50%);
+  background-position: right 1rem center, right .75rem center;
+  background-size: .25rem .27rem, .25rem .27rem;
+  background-repeat: no-repeat;
+}
+.search-controls button { min-height: 2.6rem; }
+.search-controls button:disabled { opacity: .52; }
+.search-status { margin: .7rem 0 0; color: var(--muted); font-size: .875rem; }
+.search-status:empty { margin: 0; }
+.search-results {
+  max-height: 25rem; overflow: auto; list-style: none; padding: 0 .25rem 0 0; margin: .45rem 0 0;
+  border-top: 1px solid var(--line);
+}
+.search-results li + li { border-top: 1px solid var(--line); }
+.search-result { display: grid; gap: .15rem; padding: .65rem .38rem; text-decoration: none; }
+.search-result:hover, .search-result:focus-visible { background: var(--tint); }
+.search-result:focus-visible { outline-offset: -3px; }
+.result-topic { color: var(--green); font-size: .875rem; }
+.result-stem { font-weight: 650; line-height: 1.42; text-wrap: pretty; }
 .units { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
 .unit {
   position: relative; display: flex; min-width: 0; min-height: 8.2rem; flex-direction: column; gap: .32rem;
@@ -126,7 +159,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex="-1"]:focu
   display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
   min-height: 2.45rem; padding: .43rem .72rem; border: 1px solid var(--line);
   border-radius: .5rem; background: white; color: var(--ink); font-size: .875rem; font-weight: 700;
-  white-space: nowrap;
+  white-space: nowrap; text-decoration: none;
 }
 .utility-button:hover, .secondary:hover { background: var(--tint); }
 .utility-button i { display: inline-block; position: relative; width: 1rem; height: 1rem; flex: none; }
@@ -198,6 +231,7 @@ label.option:hover { background: #f7faf5; }
 .about h2 { margin-top: .45rem; font-size: clamp(1.65rem, 3.25vw, 2.35rem); }
 .about p:not(.eyebrow) { margin: 0 0 .65rem; color: var(--muted); }
 .text-link { color: var(--green); font-weight: 700; text-underline-offset: .19em; font-size: .88rem; }
+.about .text-link { display: inline-block; margin-right: .8rem; }
 .site-footer { border-top: 1px solid var(--line); padding: 1.05rem 0 1.8rem; display: flex; justify-content: space-between; gap: .45rem 1rem; flex-wrap: wrap; }
 .site-footer p, .site-footer span { margin: 0; font-size: .85rem; color: var(--muted); }
 .site-footer span { color: var(--ink); font-weight: 700; }
@@ -224,6 +258,8 @@ dialog::backdrop { background: #0b221db0; }
   .hero { min-height: 20rem; margin-top: 1rem; }
   .hero-copy { padding: 1.6rem; }
   .hero-art { left: 25%; opacity: .5; background-position: 60% center; }
+  .search-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; }
+  .search-field:first-child { grid-column: 1 / -1; }
   .units { gap: .55rem; }
   .unit { padding: .8rem; min-height: 6rem; }
   .unit strong { font-size: 1rem; }

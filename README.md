@@ -13,11 +13,22 @@ Moonshot Academy 的中英双语课堂题库。覆盖 AP 网络安全 Unit 1–3
 
    选择单元和小节，再选择 **自测**、**投屏** 或 **打印**。
 
+## Search and print · 搜索与打印
+
+Enter an English or Chinese keyword or a topic number in **Search questions**. Narrow the results by unit or topic, then select a result to open that question.
+
+在 **搜索题目** 中输入中英文关键词或小节编号，可按单元或小节筛选。点选结果即可跳到对应题目。
+
+- [Topic worksheet PDFs](site/pdfs) · Each topic has three questions. Print page 1 for English or page 2 for Simplified Chinese. 每个小节三题，第 1 页为英文，第 2 页为简体中文。
+- [Teacher key with explanations](site/pdfs/teacher-key.pdf) · Answers are grouped by unit and topic, with English and Simplified Chinese explanations. 教师答案与解析按单元和小节排列，含中英双语。
+
 ## Edit the bank · 修改题库
 
 The editable website is in [site/](site). Open [site/index.html](site/index.html) locally to preview it. Edit [site/bank.js](site/bank.js) to update the English and Chinese questions, options and explanations. Run `python3 build_offline.py` from the repository root to regenerate the standalone HTML file.
 
 可编辑的网站源文件在 [site/](site)。在本地打开 [site/index.html](site/index.html) 预览，在 [site/bank.js](site/bank.js) 修改中英文题干、选项和解析。修改后在仓库根目录运行 `python3 build_offline.py`，即可重新生成单文件 HTML。
+
+After editing the bank, run `python3 build_pdfs.py` to refresh the PDFs. The script requires Node.js, Python 3.10+, ReportLab, and Simplified Chinese TrueType fonts. For other font installations, run `python3 build_pdfs.py --help` to set the font paths.
 
 ## Credits and licenses · 致谢与许可
 

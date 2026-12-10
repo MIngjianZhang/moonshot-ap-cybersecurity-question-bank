@@ -5,19 +5,35 @@
   const topics = bank.flatMap(unit => unit.topics);
   const questionCount = topics.reduce((total, topic) => total + topic.questions.length, 0);
   const letters = "ABCD";
+  const initialTarget = targetFromUrl();
   const state = {
     language: new URLSearchParams(location.search).get("lang") === "zh" ? "zh" : "en",
-    topic: topicFromUrl() || topics[0],
+    topic: initialTarget?.topic ?? topics[0],
     mode: "practice",
-    index: 0,
+    index: initialTarget?.index ?? 0,
     work: new Map()
   };
+
+  const searchIndex = topics.flatMap(topic => topic.questions.map((question, index) => ({
+    topic,
+    question,
+    index,
+    text: searchText([topic.id, ...topic.title, question.en, question.zh, ...question.options.flat()].join(" "))
+  })));
 
   const strings = {
     skip: ["Skip to questions", "跳转到题库"],
     library: ["Question bank", "题库"],
     about: ["About", "关于项目"],
     browse: ["Explore by unit", "按单元浏览"],
+    searchLabel: ["Search questions", "搜索题目"],
+    searchPlaceholder: ["Keyword or topic number", "输入关键词或小节编号"],
+    unitFilter: ["Unit", "单元"],
+    topicFilter: ["Topic", "小节"],
+    allUnits: ["All units", "全部单元"],
+    allTopics: ["All topics", "全部小节"],
+    clearFilters: ["Clear", "清除"],
+    noResults: ["No questions match these filters.", "没有符合筛选条件的题目。"],
     project: ["Make Your Own Exam", "Make Your Own Exam · 学生出题计划"],
     heroCourse: ["AP Cybersecurity", "AP 网络安全"],
     heroTitle: ["Question Bank", "课堂题库"],
@@ -38,6 +54,8 @@
     presentHint: ["Discuss the question before revealing the answer.", "先讨论，再显示答案。"],
     share: ["Share", "分享"],
     print: ["Print", "打印"],
+    worksheet: ["Worksheet PDF", "练习 PDF"],
+    teacherKey: ["Teacher key PDF", "教师答案 PDF"],
     previous: ["Previous", "上一题"],
     next: ["Next question", "下一题"],
     check: ["Check answer", "核对答案"],
@@ -69,6 +87,10 @@
   const isChinese = () => state.language === "zh";
   const local = pair => pair[Number(isChinese())];
   const t = key => local(strings[key]);
+  const query = byId("search-query");
+  const unitFilter = byId("filter-unit");
+  const topicFilter = byId("filter-topic");
+  const pdfRoot = new URL(document.body.dataset.pdfRoot, location.href);
 
   function element(tag, className, content) {
     const node = document.createElement(tag);
@@ -92,8 +114,71 @@
     return isChinese() ? `第 ${index + 1} 题 / 共 ${total} 题` : `Question ${index + 1} of ${total}`;
   }
 
-  function topicFromUrl() {
-    return topics.find(topic => location.hash === `#topic-${topic.id}`);
+  function targetFromUrl() {
+    const match = /^#topic-(\d+\.\d+)(?:-q(\d+))?$/.exec(location.hash);
+    if (!match) return null;
+    const topic = topics.find(item => item.id === match[1]);
+    const index = match[2] ? Number(match[2]) - 1 : 0;
+    return topic && index >= 0 && index < topic.questions.length ? { topic, index } : null;
+  }
+
+  function searchText(text) {
+    return text.normalize("NFKC").toLowerCase()
+      .replace(/[\u2010-\u2015]/g, "-")
+      .replace(/(\p{L})-(?=\p{L})/gu, "$1");
+  }
+
+  function fillSelect(select, options, selected) {
+    select.replaceChildren(...options.map(([value, label]) => new Option(label, value)));
+    select.value = options.some(([value]) => value === selected) ? selected : "";
+  }
+
+  function renderTopicFilter(selected) {
+    const choices = unitFilter.value ? bank[Number(unitFilter.value) - 1].topics : topics;
+    fillSelect(topicFilter, [["", t("allTopics")], ...choices.map(topic => [
+      topic.id, `${topic.id} ${local(topic.title)}`
+    ])], selected);
+  }
+
+  function renderSearch() {
+    const keywords = searchText(query.value).trim().split(/\s+/).filter(Boolean);
+    const unit = unitFilter.value;
+    const topicId = topicFilter.value;
+    const active = Boolean(keywords.length || unit || topicId);
+    const results = byId("search-results");
+    const status = byId("search-status");
+    byId("clear-filters").disabled = !active;
+    if (!active) {
+      results.hidden = true;
+      results.replaceChildren();
+      status.textContent = "";
+      return;
+    }
+
+    const matches = searchIndex.filter(item =>
+      (!unit || item.topic.id.split(".")[0] === unit) &&
+      (!topicId || item.topic.id === topicId) &&
+      keywords.every(keyword => item.text.includes(keyword))
+    );
+    const count = matches.length;
+    if (count === 0) {
+      status.textContent = t("noResults");
+    } else {
+      status.textContent = isChinese()
+        ? `找到 ${count} 道题`
+        : `${count} ${count === 1 ? "question" : "questions"} found`;
+    }
+    results.hidden = count === 0;
+    results.replaceChildren(...matches.map(({ topic, question, index }) => {
+      const item = element("li");
+      const link = topicLink(topic, "search-result", true, index);
+      link.append(
+        element("span", "result-topic", `${topic.id} ${local(topic.title)} · ${positionLabel(index, topic.questions.length)}`),
+        element("span", "result-stem", question[state.language])
+      );
+      item.append(link);
+      return item;
+    }));
   }
 
   function work() {
@@ -124,6 +209,13 @@
     byId("units").setAttribute("aria-label", t("courseUnits"));
     byId("topics").setAttribute("aria-label", t("topics"));
     byId("hero-meta").setAttribute("aria-label", t("coverage"));
+    query.placeholder = t("searchPlaceholder");
+    const selectedTopic = topicFilter.value;
+    fillSelect(unitFilter, [["", t("allUnits")], ...bank.map((_, index) => [
+      String(index + 1), unitLabel(index + 1)
+    ])], unitFilter.value);
+    renderTopicFilter(selectedTopic);
+    renderSearch();
     const metrics = [[bank.length, "statUnits"], [topics.length, "statTopics"], [questionCount, "statQuestions"]];
     byId("hero-meta").replaceChildren(...metrics.map(([value, label]) => {
       const metric = element("span");
@@ -132,19 +224,22 @@
     }));
   }
 
-  function topicLink(topic, className, rerenderedFocus) {
+  function topicLink(topic, className, jumpToPanel, questionIndex) {
     const link = element("a", className);
-    link.href = `#topic-${topic.id}`;
+    const questionSuffix = questionIndex === undefined ? "" : `-q${questionIndex + 1}`;
+    link.href = `#topic-${topic.id}${questionSuffix}`;
     link.dataset.topic = topic.id;
     link.addEventListener("click", event => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (topic !== state.topic) {
-        history.pushState(null, "", link.href);
-        openTopic(topic);
+      if (location.hash !== link.hash && (topic !== state.topic || questionIndex !== undefined)) {
+        history.pushState(null, "", link.hash);
       }
-      if (rerenderedFocus) {
-        byId("topic-title").focus({ preventScroll: true });
+      if (topic !== state.topic || questionIndex !== undefined) {
+        openTopic(topic, questionIndex ?? 0);
+      }
+      if (jumpToPanel) {
+        byId(questionIndex === undefined ? "topic-title" : "stem").focus({ preventScroll: true });
         byId("question-panel").scrollIntoView({ block: "start" });
       } else {
         document.querySelector(`#units [data-topic="${topic.id}"]`)?.focus({ preventScroll: true });
@@ -181,13 +276,14 @@
   function renderTopic() {
     byId("topic-code").textContent = `${unitLabel(state.topic.id[0])} / ${state.topic.id}`;
     byId("topic-title").textContent = local(state.topic.title);
+    byId("topic-pdf").href = new URL(`topic-${state.topic.id}.pdf`, pdfRoot).href;
     renderActivity();
     renderPrint();
   }
 
-  function openTopic(topic) {
+  function openTopic(topic, index) {
     state.topic = topic;
-    state.index = 0;
+    state.index = index;
     renderNavigation();
     renderTopic();
   }
@@ -369,6 +465,22 @@
   });
   byId("print").addEventListener("click", () => window.print());
   window.addEventListener("beforeprint", renderPrint);
+  byId("teacher-pdf").href = new URL("teacher-key.pdf", pdfRoot).href;
+  byId("question-search").addEventListener("submit", event => event.preventDefault());
+  byId("question-search").addEventListener("reset", event => {
+    event.preventDefault();
+    query.value = "";
+    unitFilter.value = "";
+    renderTopicFilter("");
+    renderSearch();
+    query.focus();
+  });
+  query.addEventListener("input", renderSearch);
+  unitFilter.addEventListener("change", () => {
+    renderTopicFilter(topicFilter.value);
+    renderSearch();
+  });
+  topicFilter.addEventListener("change", renderSearch);
 
   document.querySelectorAll("[data-language]").forEach(node => {
     node.addEventListener("click", () => {
@@ -393,14 +505,16 @@
     });
   });
   window.addEventListener("hashchange", () => {
-    const topic = topicFromUrl();
-    if (topic && topic !== state.topic) openTopic(topic);
+    const target = targetFromUrl();
+    if (target && (target.topic !== state.topic || target.index !== state.index)) {
+      openTopic(target.topic, target.index);
+    }
   });
 
   renderCopy();
   renderNavigation();
   renderTopic();
-  if (topicFromUrl()) {
+  if (initialTarget) {
     requestAnimationFrame(() => byId("question-panel").scrollIntoView({ block: "start" }));
   }
 })();

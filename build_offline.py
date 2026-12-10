@@ -7,6 +7,8 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 site = root / "site"
 html = (site / "index.html").read_text(encoding="utf-8")
+pdf_root = "https://raw.githubusercontent.com/MIngjianZhang/moonshot-ap-cybersecurity-question-bank/main/site/pdfs/"
+html = html.replace('data-pdf-root="pdfs/"', f'data-pdf-root="{pdf_root}"')
 css = (site / "style.css").read_text(encoding="utf-8")
 orbit = b64encode((site / "orbit.webp").read_bytes()).decode("ascii")
 css = css.replace('url("orbit.webp")', f'url("data:image/webp;base64,{orbit}")')

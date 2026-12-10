@@ -10,7 +10,7 @@
   <script defer src="bank.js"></script>
   <script defer src="app.js"></script>
 </head>
-<body>
+<body data-pdf-root="pdfs/">
   <a class="skip" href="#library" data-text="skip">Skip to questions</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -44,6 +44,25 @@
       <div class="section-head">
         <h2 id="library-title" data-text="browse">Explore by unit</h2>
       </div>
+      <form id="question-search" class="question-search panel" role="search" aria-labelledby="search-label">
+        <div class="search-controls">
+          <div class="search-field">
+            <label for="search-query" id="search-label" data-text="searchLabel">Search questions</label>
+            <input type="search" id="search-query" placeholder="Keyword or topic number">
+          </div>
+          <div class="search-field">
+            <label for="filter-unit" data-text="unitFilter">Unit</label>
+            <select id="filter-unit"></select>
+          </div>
+          <div class="search-field">
+            <label for="filter-topic" data-text="topicFilter">Topic</label>
+            <select id="filter-topic"></select>
+          </div>
+          <button type="reset" id="clear-filters" class="utility-button" data-text="clearFilters" disabled>Clear</button>
+        </div>
+        <p id="search-status" class="search-status" role="status"></p>
+        <ul id="search-results" class="search-results" hidden></ul>
+      </form>
       <nav id="units" class="units" aria-label="Course units"></nav>
       <div class="workspace">
         <nav class="topics panel" id="topics" aria-label="Topics"></nav>
@@ -54,6 +73,7 @@
               <h2 id="topic-title" tabindex="-1"></h2>
             </div>
             <div class="utility">
+              <a id="topic-pdf" class="utility-button" data-text="worksheet" download>Worksheet PDF</a>
               <button type="button" id="share" class="utility-button"><i aria-hidden="true" class="icon-link"></i><span data-text="share">Share</span></button>
               <button type="button" id="print" class="utility-button"><i aria-hidden="true" class="icon-print"></i><span data-text="print">Print</span></button>
             </div>
@@ -79,6 +99,7 @@
       <div>
         <p data-text="aboutCopy">Students at Moonshot Academy wrote their own assessment questions. We selected and adapted their ideas, then added items where needed to give each topic a three-question set.</p>
         <a class="text-link" data-text="framework" href="https://apcentral.collegeboard.org/courses/ap-cybersecurity" target="_blank" rel="noopener noreferrer">College Board course framework</a>
+        <a id="teacher-pdf" class="text-link" data-text="teacherKey" download>Teacher key PDF</a>
       </div>
     </section>
   </main>
